@@ -2,201 +2,159 @@
 
 一个简单易用的个人记账应用，帮助养成记账习惯。
 
-## 功能特性
+## ✨ 功能特性
 
+### 记账功能
 - ✅ 快速添加收支记录
 - ✅ 查看历史记录（按日期排序）
 - ✅ 月度统计分析
-- ✅ 数据本地存储（LocalStorage）
+- ✅ 数据本地存储
 - ✅ 响应式设计，支持移动端
-- ✅ 📈 **股票行情实时查看（Finnubh API）**
-- ✅ 📊 **热门股票K线图展示（AAPL、GOOGL、MSFT等）**
-- ✅ 🔄 实时刷新股票数据
+
+### 股票行情
+- ✅ 股票实时查看（模拟数据）
+- ✅ 10只热门美股（AAPL、GOOGL、MSFT、TSLA等）
+- ✅ K线图可视化（30天数据）
+- ✅ 涨跌幅显示
+- ✅ 支持横向滚动
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 在线体验
+
+项目已部署到 GitHub：
+👉 https://github.com/Keysneu/personal-expense-tracker-20260131
+
+### 本地运行
 
 ```bash
+# 1. 克隆仓库
+git clone https://github.com/Keysneu/personal-expense-tracker-20260131.git
+cd personal-expense-tracker-20260131
+
+# 2. 安装依赖
 npm install
-```
 
-### 2. 获取 Twelve Data API Key（重要！）
-
-**免费注册：** https://twelvedata.com/
-
-**替换API Key：**
-编辑 `src/utils/twelveDataApi.ts`，替换 `TWELVE_DATA_API_KEY`
-
-```typescript
-const TWELVE_DATA_API_KEY = 'your-api-key-here';
-```
-
-> 💡 **提示：** 使用 `demo` key可以获取有限的测试数据，注册后可获得800次/天的免费额度！
-
-### 3. 启动开发服务器
-
-```bash
+# 3. 启动开发服务器
 npm run dev
 ```
 
-应用将在 http://localhost:5173 打开
+访问：http://localhost:5173
 
-### 4. 构建生产版本
-
-```bash
-npm run build
-```
-
-### 5. 预览生产构建
+### 一键启动
 
 ```bash
-npm run preview
+./start.sh
 ```
 
-## 技术栈
+## 🎨 技术栈
 
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- date-fns
-- Lucide React (图标库)
+- **前端**: React 18 + TypeScript + Vite
+- **样式**: Tailwind CSS
+- **图标**: Lucide React
+- **存储**: LocalStorage
+- **构建**: Vite
 
-## 快速开始
+## 📱 使用说明
 
-### 安装依赖
+### 记账功能
 
-```bash
-npm install
-```
+1. **添加记录**
+   - 点击顶部导航的 `+` 按钮
+   - 输入金额、选择类型（收入/支出）
+   - 选择分类（餐饮、交通、工资等）
+   - 添加备注（可选）
+   - 选择日期
+   - 点击保存
 
-### 启动开发服务器
+2. **查看记录**
+   - 首页显示所有记录列表
+   - 按日期倒序排列
+   - 点击删除图标可删除记录
 
-```bash
-npm run dev
-```
+3. **月度统计**
+   - 点击顶部导航的统计图标
+   - 查看当月总收入、总支出、结余
 
-应用将在 http://localhost:5173 打开
+### 股票行情
 
-### 构建生产版本
+1. **查看股票**
+   - 点击顶部导航的股票图标
+   - 左侧显示热门股票列表
+   - 右侧显示选中股票的K线图
 
-```bash
-npm run build
-```
+2. **K线图说明**
+   - 绿色实体：上涨（收盘价 ≥ 开盘价）
+   - 红色实体：下跌（收盘价 < 开盘价）
+   - 细线：影线（最高价到最低价）
+   - 粗线：实体（开盘价到收盘价）
 
-### 预览生产构建
-
-```bash
-npm run preview
-```
-
-## 项目结构
+## 📊 项目结构
 
 ```
 src/
-├── components/        # 组件
-│   ├── Header.tsx           # 顶部导航
-│   ├── TransactionForm.tsx  # 添加记录表单
-│   ├── TransactionList.tsx   # 记录列表
-│   └── MonthlyStats.tsx     # 月度统计
-├── hooks/            # 自定义 Hooks
-│   └── useTransactions.ts   # 交易记录管理
-├── utils/            # 工具函数
-│   ├── storage.ts           # LocalStorage 操作
-│   └── date.ts              # 日期格式化
-├── types/            # 类型定义
-│   └── index.ts             # TypeScript 类型
-├── constants/        # 常量
-│   └── categories.ts        # 分类配置
-├── App.tsx           # 主应用组件
-├── main.tsx          # 应用入口
-└── index.css         # 全局样式
+├── components/      # 组件
+│   ├── Header.tsx
+│   ├── TransactionForm.tsx
+│   ├── TransactionList.tsx
+│   ├── StockList.tsx
+│   ├── KlineChart.tsx
+│   └── MonthlyStats.tsx
+├── pages/          # 页面
+│   └── StockPage.tsx
+├── hooks/          # 自定义 Hooks
+│   └── useTransactions.ts
+├── utils/          # 工具函数
+│   ├── storage.ts
+│   ├── date.ts
+│   ├── format.ts
+│   └── mockApi.ts
+├── types/          # 类型定义
+│   └── index.ts
+└── constants/      # 常量配置
+    └── categories.ts
 ```
 
-## 功能说明
+## 💾 数据说明
 
-### 1. 添加记录
+**当前状态：**
+- **记账数据**: ✅ 真实数据（LocalStorage）
+- **股票数据**: ⚠️ 模拟数据（演示用）
 
-点击顶部导航的 `+` 按钮，填写：
-- 收支类型（收入/支出）
-- 金额
-- 分类（餐饮、交通、工资等）
-- 日期
-- 备注（可选）
+**如需真实股票数据：**
+1. 启动 Python 后端（`stock_api/` 目录）
+2. 使用 yfinance 获取真实数据
+3. 详见 `stock_api/README.md`
 
-### 2. 查看记录
+## 📱 功能截图
 
-首页显示所有记录，按日期倒序排列：
-- 显示金额、类型、分类、备注
-- 点击删除图标可删除记录
+### 记账功能
+- 首页概览
+- 添加记录表单
+- 记录列表
+- 月度统计
 
-### 3. 月度统计
+### 股票功能
+- 股票列表
+- K线图展示
+- 价格详情
 
-点击顶部导航的统计图标查看：
-- 当月总收入
-- 当月总支出
-- 当月结余
+## 🤝 贡献
 
-### 4. 股票行情 🆕
+欢迎提交 Issue 和 Pull Request！
 
-点击顶部导航的股票图标查看：
-- 📊 **真实数据来源**：Twelve Data API
-- 🔥 **热门股票**：AAPL、GOOGL、MSFT、TSLA、NVDA、AMZN、META、NFLX、JPM、V
-- 📈 **实时报价**：当前价格、涨跌幅、成交量
-- 📊 **完整K线图**：30天真实历史数据，支持横向滚动
-- 🔄 **一键刷新**：手动刷新获取最新数据
-- 💡 **数据信息**：开盘价、最高价、最低价、收盘价
+## 📄 License
 
-**✅ 数据来源：**
-- **实时报价**：Twelve Data API ✅ 真实数据
-- **K线图**：Twelve Data API ✅ 真实历史数据
-- 免费计划：800次/天
-- 股票数据来自公开市场信息，仅供参考，不构成投资建议
+MIT License
 
-## 数据来源
+---
 
-- **股票数据**：Twelve Data API（免费注册：https://twelvedata.com/）
-- **K线历史**：Twelve Data API（完整支持）
-- **记账数据**：LocalStorage（本地浏览器存储）
+## 🐴 关于开发者
 
-## 数据存储
+小马 (Xiao Ma) - 开发者
 
-所有数据存储在浏览器 LocalStorage 中，无需后端服务器。
-存储键：`expense-tracker-transactions`
+**联系方式**: oem159357@2925.com
 
-## 注意事项
+---
 
-- 清除浏览器缓存会丢失所有记账数据
-- 建议定期导出数据备份（后续功能）
-- 金额精确到小数点后两位
-
-## 后续开发计划
-
-- [ ] 数据导出功能
-- [ ] 图表可视化
-- [ ] 预算设置和提醒
-- [ ] 多账户管理
-- [ ] 云端同步
-- [ ] 股票价格提醒
-- [ ] 自定义股票关注列表
-
-## API使用
-
-### Finnubh API（股票数据）
-
-**免费注册：** https://finnhub.io/register
-
-**免费额度：**
-- 每日API调用：60次（免费计划）
-- 限制：仅支持部分功能
-
-**替换API Key：**
-编辑 `src/utils/finnhubApi.ts` 文件，将 `FINNHUB_API_KEY` 替换为你自己的API Key。
-
-```typescript
-const FINNHUB_API_KEY = 'your-api-key-here';
-```
-
-## License
-
-MIT
+**⭐ 如果这个项目对你有帮助，请给个 Star！**
