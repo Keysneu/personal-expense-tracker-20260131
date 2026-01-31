@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python
+stock_api/__pycache__/
+stock_api/*.pyc
+stock_api/venv/
+
